@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فیلتر محتوای Film2Media</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <span class="accent-dot" id="statusDot"></span>
+        <div>
+          <h1 class="title">فیلتر محتوا</h1>
+          <p class="subtitle">Film2Media Content Filter</p>
+        </div>
+      </div>
+      <label class="switch" title="فعال/غیرفعال کردن افزونه">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="pageHiddenCount">۰</span>
+        <span class="stat-label">حذف‌شده در این صفحه</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="totalCachedCount">۰</span>
+        <span class="stat-label">شناسه فعال در کش</span>
+      </div>
+    </section>
+
+    <section class="filters-section">
+      <h2 class="section-title">فیلترها</h2>
+      <ul class="filter-list" id="filterList"></ul>
+    </section>
+
+    <section class="sync-box">
+      <div class="sync-info">
+        <span class="sync-label">آخرین همگام‌سازی:</span>
+        <span class="sync-time" id="lastSyncText">در حال بررسی...</span>
+      </div>
+      <button type="button" class="btn btn-accent" id="refreshBtn">آپدیت کش</button>
+    </section>
+
+    <section class="domains-section">
+      <h2 class="section-title">دامنه‌های فعال</h2>
+      <ul class="domain-list" id="domainList"></ul>
+
+      <form class="domain-form" id="addDomainForm">
+        <input
+          type="text"
+          id="domainInput"
+          class="domain-input"
+          placeholder="مثال: example.top"
+          dir="ltr"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="btn btn-secondary" id="addDomainBtn">افزودن دامنه</button>
+      </form>
+      <p class="feedback" id="feedbackMsg" hidden></p>
+    </section>
+  </div>
+
+  <script src="../filters-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
